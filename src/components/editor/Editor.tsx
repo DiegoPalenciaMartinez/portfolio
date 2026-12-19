@@ -209,6 +209,7 @@ export default function Editor() {
           <PanelHeader>{t('inspector')}</PanelHeader>
           <div className="panel-scroll min-h-0 flex-1 lg:overflow-y-auto">
             <Inspector
+              key={selectionToHash(selection) || 'profile'}
               lang={lang}
               selection={selection}
               project={project}

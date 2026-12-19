@@ -58,6 +58,43 @@ export const PROJECTS: Project[] = [
     needsKeyboard: true,
   },
   {
+    id: 'vulkan-fluids',
+    title: { es: 'Fluidos en Vulkan', en: 'Vulkan fluids' },
+    kind: { es: 'Simulación · C++ / Vulkan', en: 'Simulation · C++ / Vulkan' },
+    accent: '#00bfff',
+    thumbnail: null,
+    tileLabel: 'VK',
+    summary: {
+      es: 'Simulación de fluidos 2D en tiempo real con el método Stable Fluids de Jos Stam, sobre una rejilla de 300 × 300 celdas y dibujada con Vulkan. Con el ratón añades o quitas tinta y la barra espaciadora lanza un impulso de velocidad.',
+      en: "Real-time 2D fluid simulation using Jos Stam's Stable Fluids method on a 300 × 300 grid, drawn with Vulkan. The mouse adds or removes ink and the space bar fires a velocity impulse.",
+    },
+    status: { es: 'En desarrollo', en: 'In progress' },
+    stack: ['C++', 'Vulkan', 'SDL3', 'GLM', 'VMA'],
+    features: [
+      {
+        es: 'Solver Stable Fluids: difusión, advección y proyección con Gauss-Seidel',
+        en: 'Stable Fluids solver: diffusion, advection and Gauss-Seidel projection',
+      },
+      {
+        es: 'Vulkan con dynamic rendering y synchronization2, sin render passes',
+        en: 'Vulkan with dynamic rendering and synchronization2, no render passes',
+      },
+      {
+        es: 'Dos frames en vuelo sincronizados con un timeline semaphore',
+        en: 'Two frames in flight synchronised with a timeline semaphore',
+      },
+      {
+        es: 'Memoria con VMA, funciones con volk y shaders GLSL compilados en ejecución con shaderc',
+        en: 'Memory via VMA, function loading via volk, GLSL compiled at runtime with shaderc',
+      },
+    ],
+    controls: [
+      { keys: { es: 'Clic', en: 'Click' }, action: { es: 'Añadir tinta', en: 'Add ink' } },
+      { keys: { es: 'Clic derecho', en: 'Right-click' }, action: { es: 'Quitar tinta', en: 'Remove ink' } },
+      { keys: { es: 'Espacio', en: 'Space' }, action: { es: 'Impulso de velocidad', en: 'Velocity impulse' } },
+    ],
+  },
+  {
     id: 'game-of-life',
     title: { es: 'Juego de la Vida', en: 'Game of Life' },
     kind: { es: 'Simulación · JavaScript', en: 'Simulation · JavaScript' },
@@ -98,19 +135,5 @@ export const PROJECTS: Project[] = [
     context: { es: 'Proyecto académico, URJC', en: 'Academic project, URJC' },
     stack: ['Java', 'NetBeans'],
     repoUrl: 'https://github.com/DiegoPalenciaMartinez/java-memory-card-game',
-  },
-  {
-    id: 'vulkan-renderer',
-    title: { es: 'Renderer en Vulkan', en: 'Vulkan renderer' },
-    kind: { es: 'Gráficos · C++', en: 'Graphics · C++' },
-    accent: '#00bfff',
-    thumbnail: null,
-    tileLabel: 'VK',
-    summary: {
-      es: 'Un renderer propio sobre la API de Vulkan. Está en desarrollo; pronto habrá capturas y código.',
-      en: 'A custom renderer built on the Vulkan API. Work in progress; screenshots and code are coming soon.',
-    },
-    status: { es: 'En desarrollo', en: 'In progress' },
-    stack: ['C++', 'Vulkan'],
   },
 ];
