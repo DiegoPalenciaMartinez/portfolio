@@ -58,7 +58,7 @@ export default function NameTitle({ tagline }: { tagline: string }) {
           </span>
         </span>
       </h1>
-      <p className="mt-4 max-w-[38ch] text-[clamp(0.9rem,2.1cqw,1.15rem)] leading-snug text-dim">{tagline}</p>
+      <p className="mt-4 max-w-[52ch] text-[clamp(0.9rem,2.1cqw,1.15rem)] leading-snug text-dim">{tagline}</p>
     </div>
   );
 }

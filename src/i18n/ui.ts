@@ -38,8 +38,8 @@ export const ui = {
   loadingModel: { es: 'Cargando modelo…', en: 'Loading model…' },
 
   tagline: {
-    es: 'Estudiante de Diseño y Desarrollo de Videojuegos. Programo juegos y gráficos.',
-    en: 'Video Game Design and Development student. I program games and graphics.',
+    es: 'Estudiante de Diseño y Desarrollo de Videojuegos',
+    en: 'Video Game Design and Development student',
   },
   clickToFocus: { es: 'Haz clic en el juego para usar el teclado', en: 'Click the game to use the keyboard' },
   profile: { es: 'Perfil', en: 'Profile' },
@@ -81,10 +81,6 @@ export const ui = {
   location: { es: 'Skövde, Suecia', en: 'Skövde, Sweden' },
   available: { es: 'Disponible para prácticas 2027', en: 'Open to 2027 internships' },
   contact: { es: 'Contacto', en: 'Contact' },
-  contactIntro: {
-    es: 'Busco prácticas para 2027. La forma más rápida de hablar conmigo es LinkedIn.',
-    en: "I'm looking for an internship in 2027. LinkedIn is the fastest way to reach me.",
-  },
   localTime: { es: 'Mi hora ahora', en: 'My local time' },
   timeZone: { es: 'Zona horaria', en: 'Time zone' },
   timeZoneValue: { es: 'Hora de Europa Central (CET)', en: 'Central European Time (CET)' },
@@ -94,7 +90,6 @@ export const ui = {
   copy: { es: 'Copiar', en: 'Copy' },
   copied: { es: 'Copiado', en: 'Copied' },
   goToContact: { es: 'Contactar', en: 'Get in touch' },
-  activeModel: { es: 'Modelo activo', en: 'Active model' },
   folders: { es: 'Carpetas', en: 'Folders' },
   models3d: { es: 'Modelos 3D', en: '3D models' },
   search: { es: 'Buscar', en: 'Search' },
