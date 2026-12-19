@@ -1,9 +1,8 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro'
-import Hero from '../sections/Hero.astro'
+import MainLayout from '../layouts/MainLayout.astro';
+import Editor from '../components/editor/Editor.tsx';
 ---
 
-<MainLayout title="Diego Palencia Martinez - Portfolio">
-  <Hero />
+<MainLayout>
+  <Editor client:load />
 </MainLayout>
-

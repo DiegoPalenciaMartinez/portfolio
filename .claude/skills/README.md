@@ -9,15 +9,13 @@ Claude Code carga automáticamente las skills de esta carpeta al trabajar en el 
 | gsap-core, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-performance | greensock/gsap-skills | MIT | Animación ligada al scroll y timelines con GSAP |
 | r3f-best-practices, three-best-practices | emalorenzo/three-agent-skills | MIT | Rendimiento y patrones de Three.js / React Three Fiber |
 | web-design-guidelines | vercel-labs/agent-skills | MIT | Auditoría de accesibilidad y UX (100+ reglas) |
+| impeccable | pbakaus/impeccable | Apache-2.0 | Comandos de diseño: `/impeccable critique`, `audit`, `polish`, `bolder`, `typeset`… |
 
 ## Instalar aparte (en tu máquina)
 
-Estas traen scripts y hooks, así que mejor con su instalador oficial:
+Taste Skill pesa más de 100 MB (fotos y recursos) y añade un hook, así que mejor instalarla en tu máquina:
 
 ```bash
-# Impeccable: comandos /impeccable critique, audit, polish, bolder...
-npx skills add https://github.com/pbakaus/impeccable --skill impeccable
-
 # Taste Skill: dirección creativa con diales de variedad, motion y densidad
 npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend
 ```

@@ -1,29 +1,73 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
-html, body {
-  scroll-behavior: smooth;
-  height: 100%;
-  overflow: hidden;
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Editor greys */
+  --color-void: #1c1d21; /* viewport background */
+  --color-panel: #26272c; /* docked panels */
+  --color-raised: #303137; /* headers, hovered rows, inputs */
+  --color-line: #3b3c43; /* panel borders */
+  --color-ink: #e6e6e9; /* primary text */
+  --color-dim: #a0a1aa; /* secondary text */
+  --color-faint: #73747e; /* icons, decorative text */
+  --color-onaccent: #16171a; /* text drawn on the accent colour */
 }
 
-/* Grid editorial animado, muy sutil y fluido */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
+:root {
+  color-scheme: dark;
+  --accent: #4ade80;
+}
+
+html {
+  background: var(--color-panel);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  font-feature-settings: "ss01" on;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--color-onaccent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Thin editor-style scrollbars inside panels */
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Viewport grid, drawn once (no animation) */
+.viewport-grid {
+  background-color: var(--color-void);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 3px, transparent 3px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 3px, transparent 3px);
-  background-size: 60px 60px;
-  animation: grid-drift 10s linear infinite;
-  pointer-events: none;
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-position: center;
 }
 
-@keyframes grid-drift {
-  from { background-position: 0 0; }
-  to { background-position: 60px 60px; }
-}
-
-.char {
-  display: inline-block;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

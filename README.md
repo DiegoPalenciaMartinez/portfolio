@@ -13,7 +13,7 @@ This website is part of my professional development as a third-year
 Video Game Design and Development student at Universidad Rey Juan
 Carlos (URJC).
 
-Link -> https://diegopalenciamartinez.github.io/portfolio/
+Live: https://diegopalenciamartinez.github.io/portfolio/
 
 ## Technology Stack
 
@@ -25,8 +25,18 @@ Link -> https://diegopalenciamartinez.github.io/portfolio/
 - Tailwind CSS
 - Framer Motion
 
-These technologies are included in the project's dependencies.
-Their use in individual pages or components may vary.
+The site is designed as a game-engine editor: a hierarchy, a scene/game
+viewport (web projects can be played in place), an inspector and a project
+browser. See [DESIGN.md](DESIGN.md) for the design system and how to add a project.
+
+## Development
+
+```bash
+npm install
+npm run dev        # local server
+npm run typecheck  # TypeScript
+npm run build      # static build in dist/
+```
 
 ## Project Goals
 
