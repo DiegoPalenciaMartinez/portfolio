@@ -5,6 +5,7 @@ import { MODELS } from '../../data/models';
 import type { Project } from '../../data/projects';
 import { withBase } from '../../lib/base';
 import NameTitle from './NameTitle';
+import ContactView from './ContactView';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon, PlayIcon, StopIcon } from './icons';
 import { makeT, pick, useMediaQuery, type MeshStats, type Shading, type ViewTab } from './state';
 
@@ -13,6 +14,7 @@ const Scene3D = lazy(() => import('./Scene3D'));
 interface ViewportProps {
   lang: Lang;
   project: Project | null;
+  contact: boolean;
   modelIndex: number;
   onModelStep: (step: 1 | -1) => void;
   view: ViewTab;
@@ -71,7 +73,7 @@ function GameFrame({ project, lang }: { project: Project; lang: Lang }) {
 }
 
 export default function Viewport(props: ViewportProps) {
-  const { lang, project, modelIndex, onModelStep, view, onViewChange, shading, onShadingChange, stats, onStats, accent } = props;
+  const { lang, project, contact, modelIndex, onModelStep, view, onViewChange, shading, onShadingChange, stats, onStats, accent } = props;
   const t = makeT(lang);
   const reduceMotion = useReducedMotion();
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
@@ -125,7 +127,7 @@ export default function Viewport(props: ViewportProps) {
         </div>
 
         <div className="flex items-center gap-1 pr-2">
-          {!project && (
+          {!project && !contact && (
             <>
               <div role="group" aria-label={t('shading')} className="mr-2 hidden overflow-hidden rounded border border-line sm:flex">
                 {(['wire', 'solid'] as const).map((mode) => (
@@ -164,6 +166,8 @@ export default function Viewport(props: ViewportProps) {
       <div className="viewport-grid relative min-h-0 flex-1 overflow-hidden [container-type:size]">
         {playing && project ? (
           <GameFrame key={project.id} project={project} lang={lang} />
+        ) : contact ? (
+          <ContactView lang={lang} />
         ) : project ? (
           <AnimatePresence mode="wait">
             <motion.div

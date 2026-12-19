@@ -2,7 +2,8 @@ import { useState, type ReactNode } from 'react';
 import type { Lang } from '../../i18n/ui';
 import { MODELS } from '../../data/models';
 import type { Project } from '../../data/projects';
-import { ChevronIcon, CubeIcon, ExternalIcon, GamepadIcon, GitHubIcon, LinkedInIcon, PersonIcon } from './icons';
+import { ChevronIcon, CubeIcon, ExternalIcon, GamepadIcon, GitHubIcon, LinkedInIcon, MailIcon, PersonIcon } from './icons';
+import { LocalClock } from './ContactView';
 import { LINKS, makeT, pick, type MeshStats, type Selection, type Shading } from './state';
 
 const LANGUAGES = ['C++', 'C#', 'Java', 'JavaScript', 'TypeScript', 'HLSL', 'GLSL'];
@@ -83,9 +84,10 @@ interface InspectorProps {
   modelIndex: number;
   stats: MeshStats | null;
   shading: Shading;
+  onSelect: (selection: Selection) => void;
 }
 
-export default function Inspector({ lang, selection, project, modelIndex, stats, shading }: InspectorProps) {
+export default function Inspector({ lang, selection, project, modelIndex, stats, shading, onSelect }: InspectorProps) {
   const t = makeT(lang);
   const fmt = (n: number) => n.toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB');
 
@@ -153,6 +155,39 @@ export default function Inspector({ lang, selection, project, modelIndex, stats,
     );
   }
 
+  if (selection.kind === 'contact') {
+    return (
+      <div>
+        <ObjectHeader icon={<MailIcon />} name={t('contact')} kind="Diego Palencia Martínez" />
+        <Component title={t('contact')}>
+          <Field label={t('availability')}>
+            <span className="text-(--accent)">{t('lookingForValue')}</span>
+          </Field>
+          <Field label={t('basedIn')}>{t('exchangeValue')}</Field>
+          <Field label={t('timeZone')}>{t('timeZoneValue')}</Field>
+          <Field label={t('localTime')} mono>
+            <LocalClock lang={lang} />
+          </Field>
+        </Component>
+        <Component title={t('channels')}>
+          <div className="grid gap-2">
+            <LinkButton href={LINKS.linkedin} primary>
+              <LinkedInIcon width={14} height={14} /> LinkedIn
+            </LinkButton>
+            <LinkButton href={LINKS.github}>
+              <GitHubIcon width={14} height={14} /> GitHub
+            </LinkButton>
+            {LINKS.email && (
+              <LinkButton href={`mailto:${LINKS.email}`}>
+                <MailIcon width={14} height={14} /> {LINKS.email}
+              </LinkButton>
+            )}
+          </div>
+        </Component>
+      </div>
+    );
+  }
+
   if (selection.kind === 'model') {
     const model = MODELS[modelIndex];
     const current = stats && stats.url.endsWith(model.file) ? stats : null;
@@ -187,17 +222,14 @@ export default function Inspector({ lang, selection, project, modelIndex, stats,
       <Component title={t('tools')}>
         <Chips items={TOOLS} />
       </Component>
-      <div id="contact" className="scroll-mt-12">
-        <Component title={t('menuContact')}>
-          <div className="grid gap-2">
-            <LinkButton href={LINKS.linkedin} primary>
-              <LinkedInIcon width={14} height={14} /> LinkedIn
-            </LinkButton>
-            <LinkButton href={LINKS.github}>
-              <GitHubIcon width={14} height={14} /> GitHub
-            </LinkButton>
-          </div>
-        </Component>
+      <div className="p-3">
+        <button
+          type="button"
+          onClick={() => onSelect({ kind: 'contact' })}
+          className="flex w-full items-center justify-center gap-2 rounded bg-(--accent) px-3 py-2 text-[13px] font-medium text-onaccent hover:brightness-110"
+        >
+          <MailIcon width={14} height={14} /> {t('goToContact')}
+        </button>
       </div>
     </div>
   );

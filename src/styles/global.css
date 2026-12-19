@@ -7,14 +7,14 @@
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Editor greys */
-  --color-void: #1c1d21; /* viewport background */
-  --color-panel: #26272c; /* docked panels */
-  --color-raised: #303137; /* headers, hovered rows, inputs */
-  --color-line: #3b3c43; /* panel borders */
-  --color-ink: #e6e6e9; /* primary text */
-  --color-dim: #a0a1aa; /* secondary text */
-  --color-faint: #73747e; /* icons, decorative text */
+  /* Obsidian: near-black editor chrome */
+  --color-void: #0a0a0c; /* viewport background */
+  --color-panel: #121215; /* docked panels */
+  --color-raised: #1c1c21; /* headers, hovered rows, inputs */
+  --color-line: #26262c; /* panel borders */
+  --color-ink: #ececef; /* primary text */
+  --color-dim: #9c9ca6; /* secondary text */
+  --color-faint: #6c6c76; /* icons, decorative text */
   --color-onaccent: #16171a; /* text drawn on the accent colour */
 }
 
@@ -25,6 +25,7 @@
 
 html {
   background: var(--color-panel);
+  transition: background-color 0.3s ease;
   -webkit-text-size-adjust: 100%;
 }
 

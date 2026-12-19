@@ -1,7 +1,15 @@
 import type { Localized } from '../i18n/ui';
 
+export type CategoryId = 'games' | 'graphics';
+
+export const CATEGORIES: { id: CategoryId; name: Localized }[] = [
+  { id: 'games', name: { es: 'Juegos', en: 'Games' } },
+  { id: 'graphics', name: { es: 'Gráficos y simulación', en: 'Graphics & simulation' } },
+];
+
 export interface Project {
   id: string;
+  category: CategoryId;
   title: Localized;
   /** Short label shown under the card in the project browser. */
   kind: Localized;
@@ -26,6 +34,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 'space-invaders',
+    category: 'games',
     title: { es: 'Space Invaders', en: 'Space Invaders' },
     kind: { es: 'Juego web · JavaScript', en: 'Web game · JavaScript' },
     accent: '#4ade80',
@@ -59,6 +68,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'vulkan-fluids',
+    category: 'graphics',
     title: { es: 'Fluidos en Vulkan', en: 'Vulkan fluids' },
     kind: { es: 'Simulación · C++ / Vulkan', en: 'Simulation · C++ / Vulkan' },
     accent: '#00bfff',
@@ -96,6 +106,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'game-of-life',
+    category: 'graphics',
     title: { es: 'Juego de la Vida', en: 'Game of Life' },
     kind: { es: 'Simulación · JavaScript', en: 'Simulation · JavaScript' },
     accent: '#da70d6',
@@ -123,6 +134,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'memory',
+    category: 'games',
     title: { es: 'Memory', en: 'Memory' },
     kind: { es: 'Juego de escritorio · Java', en: 'Desktop game · Java' },
     accent: '#ff8c00',
