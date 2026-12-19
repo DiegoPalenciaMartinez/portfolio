@@ -166,8 +166,6 @@ export default function Viewport(props: ViewportProps) {
       <div className="viewport-grid relative min-h-0 flex-1 overflow-hidden [container-type:size]">
         {playing && project ? (
           <GameFrame key={project.id} project={project} lang={lang} />
-        ) : contact ? (
-          <ContactView lang={lang} />
         ) : project ? (
           <AnimatePresence mode="wait">
             <motion.div
@@ -210,13 +208,13 @@ export default function Viewport(props: ViewportProps) {
           </AnimatePresence>
         ) : (
           <>
-            <div className="absolute inset-0 lg:left-[18%]">
+            <div className={`absolute inset-0 transition-[left] duration-500 ${contact ? 'sm:left-[35%]' : 'lg:left-[18%]'}`}>
               <Suspense fallback={null}>
                 <Scene3D
                   url={modelUrl}
                   accent={accent}
                   shading={shading}
-                  interactive={finePointer}
+                  interactive={finePointer && !contact}
                   spin={!reduceMotion}
                   onStats={handleStats}
                 />
@@ -227,15 +225,27 @@ export default function Viewport(props: ViewportProps) {
                 {t('loadingModel')}
               </p>
             )}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-void via-void/70 to-transparent"
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8">
-              <NameTitle tagline={t('tagline')} />
-            </div>
-            {finePointer && (
-              <p className="pointer-events-none absolute top-3 left-3 text-xs text-faint">{t('dragToOrbit')}</p>
+            {contact ? (
+              <>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-linear-to-t from-void via-void/60 to-transparent sm:bg-linear-to-r sm:from-void sm:via-void/50"
+                />
+                <ContactView lang={lang} />
+              </>
+            ) : (
+              <>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-void via-void/70 to-transparent"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8">
+                  <NameTitle tagline={t('tagline')} />
+                </div>
+                {finePointer && (
+                  <p className="pointer-events-none absolute top-3 left-3 text-xs text-faint">{t('dragToOrbit')}</p>
+                )}
+              </>
             )}
           </>
         )}

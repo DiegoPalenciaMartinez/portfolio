@@ -1,6 +1,7 @@
+import { motion } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Lang } from '../../i18n/ui';
-import { ArrowRightIcon, CopyIcon, GitHubIcon, LinkedInIcon, MailIcon } from './icons';
+import { CopyIcon, ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon } from './icons';
 import { HOME_TIME_ZONE, LINKS, makeT } from './state';
 
 /** Diego's current local time. Renders a placeholder on the server to avoid a hydration mismatch. */
@@ -23,24 +24,37 @@ export function LocalClock({ lang }: { lang: Lang }) {
   );
 }
 
-function ChannelRow({ href, icon, label, handle, extra }: { href: string; icon: ReactNode; label: string; handle: string; extra?: ReactNode }) {
+const actionClass =
+  'relative z-10 flex h-8 shrink-0 items-center gap-1.5 rounded border border-line bg-panel px-2.5 text-xs font-medium text-ink transition-colors hover:border-(--accent) hover:text-(--accent)';
+
+function Channel({
+  icon,
+  label,
+  handle,
+  href,
+  actions,
+}: {
+  icon: ReactNode;
+  label: string;
+  handle: string;
+  href: string;
+  actions: ReactNode;
+}) {
   const external = href.startsWith('http');
   return (
-    <li className="flex items-center gap-3 border-b border-line">
+    <li className="group relative flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-raised/70">
+      <span className="grid size-9 shrink-0 place-items-center rounded bg-raised text-dim transition-colors group-hover:text-(--accent)">
+        {icon}
+      </span>
       <a
         href={href}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="group flex min-w-0 flex-1 items-center gap-[0.5em] py-[0.4em] text-[clamp(1.5rem,6.5cqw,3.75rem)] leading-tight font-[800] [font-stretch:115%] text-ink transition-colors hover:text-(--accent) focus-visible:text-(--accent)"
+        className="min-w-0 flex-1 after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-(--accent)"
       >
-        <span className="shrink-0 text-dim transition-colors group-hover:text-(--accent) [&>svg]:size-[0.62em]">{icon}</span>
-        <span className="shrink-0">{label}</span>
-        <span className="hidden min-w-0 truncate text-[0.36em] font-normal [font-stretch:100%] text-dim sm:block">{handle}</span>
-        <ArrowRightIcon
-          aria-hidden
-          className="ml-auto size-[0.5em] shrink-0 text-faint transition-transform duration-200 group-hover:translate-x-1 group-hover:text-(--accent)"
-        />
+        <span className="block text-[15px] font-semibold text-ink">{label}</span>
+        <span className="block truncate text-[13px] text-dim">{handle}</span>
       </a>
-      {extra}
+      {actions}
     </li>
   );
 }
@@ -51,6 +65,7 @@ function CopyButton({ value, lang }: { value: string; lang: Lang }) {
   return (
     <button
       type="button"
+      className={actionClass}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
@@ -60,7 +75,6 @@ function CopyButton({ value, lang }: { value: string; lang: Lang }) {
           /* clipboard can be blocked; the mailto link still works */
         }
       }}
-      className="flex shrink-0 items-center gap-1.5 rounded border border-line px-2 py-1 text-xs text-dim hover:bg-raised hover:text-ink"
     >
       <CopyIcon width={13} height={13} />
       <span aria-live="polite">{copied ? t('copied') : t('copy')}</span>
@@ -68,32 +82,66 @@ function CopyButton({ value, lang }: { value: string; lang: Lang }) {
   );
 }
 
+/** Contact as a floating editor window over the scene. */
 export default function ContactView({ lang }: { lang: Lang }) {
   const t = makeT(lang);
   return (
-    <div className="panel-scroll absolute inset-0 flex flex-col justify-end overflow-y-auto p-5 sm:p-8">
-      <h2 className="sr-only">{t('contact')}</h2>
-      <p className="max-w-[44ch] text-[clamp(0.95rem,2.2cqw,1.2rem)] leading-snug text-ink">{t('contactIntro')}</p>
-      <ul className="mt-5 border-t border-line">
-        <ChannelRow href={LINKS.linkedin} icon={<LinkedInIcon />} label="LinkedIn" handle="in/diego-palencia" />
-        <ChannelRow href={LINKS.github} icon={<GitHubIcon />} label="GitHub" handle="DiegoPalenciaMartinez" />
-        {LINKS.email && (
-          <ChannelRow
-            href={`mailto:${LINKS.email}`}
-            icon={<MailIcon />}
-            label="Email"
-            handle={LINKS.email}
-            extra={<CopyButton value={LINKS.email} lang={lang} />}
+    <div className="pointer-events-none absolute inset-0 flex items-end p-3 sm:items-center sm:p-8">
+      <motion.section
+        aria-labelledby="contact-title"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="panel-scroll pointer-events-auto max-h-full w-full max-w-[30rem] overflow-y-auto rounded-md border border-line bg-panel/90 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.95)] backdrop-blur-md"
+      >
+        <header className="flex h-10 items-center gap-2 border-b border-line px-4 shadow-[inset_0_2px_0_var(--accent)]">
+          <MailIcon className="text-(--accent)" />
+          <h2 id="contact-title" className="text-[13px] font-semibold text-ink">
+            {t('contact')}
+          </h2>
+          <span className="ml-auto flex items-center gap-1.5 text-xs text-dim">
+            <span aria-hidden className="size-1.5 rounded-full bg-(--accent)" />
+            {t('available')}
+          </span>
+        </header>
+
+        <ul className="divide-y divide-line">
+          {LINKS.email && (
+            <Channel
+              icon={<MailIcon width={18} height={18} />}
+              label="Email"
+              handle={LINKS.email}
+              href={`mailto:${LINKS.email}`}
+              actions={<CopyButton value={LINKS.email} lang={lang} />}
+            />
+          )}
+          <Channel
+            icon={<LinkedInIcon width={16} height={16} />}
+            label="LinkedIn"
+            handle="linkedin.com/in/diego-palencia"
+            href={LINKS.linkedin}
+            actions={<ExternalIcon aria-hidden width={14} height={14} className="shrink-0 text-faint group-hover:text-(--accent)" />}
           />
-        )}
-      </ul>
-      <p className="mt-4 text-[13px] text-dim">
-        {t('localTime')}:{' '}
-        <span className="font-mono text-ink tabular-nums">
-          <LocalClock lang={lang} />
-        </span>{' '}
-        · {t('location')}
-      </p>
+          <Channel
+            icon={<GitHubIcon width={16} height={16} />}
+            label="GitHub"
+            handle="github.com/DiegoPalenciaMartinez"
+            href={LINKS.github}
+            actions={<ExternalIcon aria-hidden width={14} height={14} className="shrink-0 text-faint group-hover:text-(--accent)" />}
+          />
+        </ul>
+
+        <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-void/60 px-4 py-2.5 text-xs text-dim">
+          <span>
+            {t('localTime')}:{' '}
+            <span className="font-mono text-ink tabular-nums">
+              <LocalClock lang={lang} />
+            </span>
+          </span>
+          <span>{t('location')}</span>
+          <span>{t('timeZoneValue')}</span>
+        </footer>
+      </motion.section>
     </div>
   );
 }
