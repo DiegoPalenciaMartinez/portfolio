@@ -7,51 +7,20 @@
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Editor greys */
-  --color-void: #1c1d21; /* viewport background */
-  --color-panel: #26272c; /* docked panels */
-  --color-raised: #303137; /* headers, hovered rows, inputs */
-  --color-line: #3b3c43; /* panel borders */
-  --color-ink: #e6e6e9; /* primary text */
-  --color-dim: #a0a1aa; /* secondary text */
-  --color-faint: #73747e; /* icons, decorative text */
+  /* Obsidian: near-black editor chrome */
+  --color-void: #0a0a0c; /* viewport background */
+  --color-panel: #121215; /* docked panels */
+  --color-raised: #1c1c21; /* headers, hovered rows, inputs */
+  --color-line: #26262c; /* panel borders */
+  --color-ink: #ececef; /* primary text */
+  --color-dim: #9c9ca6; /* secondary text */
+  --color-faint: #6c6c76; /* icons, decorative text */
   --color-onaccent: #16171a; /* text drawn on the accent colour */
 }
 
 :root {
   color-scheme: dark;
   --accent: #4ade80;
-}
-
-/* Theme candidates (preview with data-theme on <html>) */
-:root[data-theme="midnight"] {
-  --color-void: #0e1118;
-  --color-panel: #151922;
-  --color-raised: #1f2431;
-  --color-line: #2a3142;
-  --color-ink: #e6e9f0;
-  --color-dim: #98a1b4;
-  --color-faint: #6a7389;
-}
-
-:root[data-theme="obsidian"] {
-  --color-void: #0a0a0c;
-  --color-panel: #121215;
-  --color-raised: #1c1c21;
-  --color-line: #26262c;
-  --color-ink: #ececef;
-  --color-dim: #9c9ca6;
-  --color-faint: #6c6c76;
-}
-
-/* The chrome takes a faint tint of whatever is being inspected */
-:root[data-theme="tint"] {
-  --color-void: color-mix(in oklab, var(--accent) 5%, #111215);
-  --color-panel: color-mix(in oklab, var(--accent) 7%, #191a1e);
-  --color-raised: color-mix(in oklab, var(--accent) 11%, #222328);
-  --color-line: color-mix(in oklab, var(--accent) 16%, #2c2d33);
-  --color-dim: color-mix(in oklab, var(--accent) 12%, #a0a1aa);
-  --color-faint: color-mix(in oklab, var(--accent) 14%, #73747e);
 }
 
 html {
