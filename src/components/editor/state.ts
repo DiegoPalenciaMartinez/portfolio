@@ -21,7 +21,7 @@ export interface MeshStats {
 export const LINKS: { github: string; linkedin: string; email?: string } = {
   github: 'https://github.com/DiegoPalenciaMartinez',
   linkedin: 'https://www.linkedin.com/in/diego-palencia/',
-  // email: 'tu@correo.com', // al rellenarlo aparece en la vista de contacto
+  email: 'diegopalencia19@gmail.com',
 };
 
 /** Time zone of where Diego is now (Erasmus in Skövde). */
