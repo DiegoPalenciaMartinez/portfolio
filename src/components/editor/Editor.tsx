@@ -88,13 +88,7 @@ export default function Editor() {
     applySelection({ kind: 'model', index: next });
   };
 
-  const showContact = () => {
-    applySelection({ kind: 'profile' });
-    requestAnimationFrame(() => {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      document.querySelector<HTMLAnchorElement>('#contact a')?.focus({ preventScroll: true });
-    });
-  };
+  const showContact = () => select({ kind: 'contact' });
 
   const showProjects = () => {
     if (isDesktop) {
@@ -107,7 +101,9 @@ export default function Editor() {
   const path =
     selection.kind === 'project' && project
       ? `${t('projects')} / ${pick(project.title, lang)}`
-      : selection.kind === 'model'
+      : selection.kind === 'contact'
+        ? `${t('scene')} / ${t('contact')}`
+        : selection.kind === 'model'
         ? `${t('scene')} / ${t('models')} / ${MODELS[modelIndex].name}`
         : `${t('scene')} / Diego Palencia`;
 
@@ -123,7 +119,7 @@ export default function Editor() {
       </a>
 
       <div
-        className="flex min-h-dvh flex-col lg:grid lg:h-dvh lg:min-h-[640px] lg:grid-cols-[13.5rem_minmax(0,1fr)_20rem] lg:grid-rows-[2.5rem_minmax(0,1fr)_13.5rem_1.75rem] lg:overflow-hidden xl:grid-cols-[15rem_minmax(0,1fr)_22rem] lg:[grid-template-areas:'menu_menu_menu''hier_view_insp''assets_assets_insp''status_status_status']"
+        className="flex min-h-dvh flex-col lg:grid lg:h-dvh lg:min-h-[640px] lg:grid-cols-[13.5rem_minmax(0,1fr)_20rem] lg:grid-rows-[2.5rem_minmax(0,1fr)_15rem_1.75rem] lg:overflow-hidden xl:grid-cols-[15rem_minmax(0,1fr)_22rem] lg:[grid-template-areas:'menu_menu_menu''hier_view_insp''assets_assets_insp''status_status_status']"
       >
         {/* Menu bar */}
         <header className="sticky top-0 z-30 flex h-11 shrink-0 items-center gap-1 border-b border-line bg-panel/95 px-2 backdrop-blur lg:static lg:h-auto lg:[grid-area:menu]">
@@ -183,6 +179,7 @@ export default function Editor() {
           <Viewport
             lang={lang}
             project={project}
+            contact={selection.kind === 'contact'}
             modelIndex={modelIndex}
             onModelStep={stepModel}
             view={view}
@@ -216,6 +213,7 @@ export default function Editor() {
               modelIndex={modelIndex}
               stats={stats}
               shading={shading}
+              onSelect={select}
             />
           </div>
         </aside>
